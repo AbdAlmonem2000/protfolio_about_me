@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Image from 'next/image';
 import Slider from 'react-slick';
 import { Dialog, DialogBackdrop, DialogPanel, DialogTitle } from '@headlessui/react';
-import { FaGithub, FaTimes } from 'react-icons/fa';
+import { FaExternalLinkAlt, FaGithub, FaTimes } from 'react-icons/fa';
 
 const projects = [
   {
@@ -29,11 +29,11 @@ const projects = [
     tags: ['React', 'Tailwind', 'Formik'],
   },
   {
-    title: 'Logistic — Company Site',
-    description: 'Next.js + Tailwind, Framer Motion, SEO optimized, EmailJS integration, responsive blog with keywords.',
-    image: '/logistic.png',
-    link: 'https://github.com/AbdAlmonem2000/Logistic.git',
-    tags: ['Next.js', 'Framer Motion', 'SEO'],
+    title: 'My Rider — Courier Reports',
+    description: 'Live system for managing couriers’ monthly performance and salary reports. Arabic/English, dark mode, admin login, installable as an app. Built with React, TanStack, Supabase & Tailwind.',
+    image: '/myrider.png',
+    link: 'https://my-rider.app',
+    tags: ['React', 'Supabase', 'Tailwind'],
   },
 ];
 
@@ -148,7 +148,7 @@ export default function Projects() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-purple-700 to-fuchsia-600 px-5 py-2 font-semibold text-white transition hover:scale-105"
                   >
-                    <FaGithub /> Open Project
+                    {selectedProject.link.includes('github.com') ? <FaGithub /> : <FaExternalLinkAlt />} Open Project
                   </a>
                 </div>
               </>
